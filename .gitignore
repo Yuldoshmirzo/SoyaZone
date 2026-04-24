@@ -1,0 +1,9 @@
+aienv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/
+uploads/
+*.db
+.DS_Store

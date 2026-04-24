@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — RiskCulture AI</title>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="app-body">
+
+<!-- ARIA Robot companion -->
+<div class="aria-robot" id="aria-robot" title="Click to chat with your AI assistant!">
+  <div class="robot-body">
+    <div class="robot-head">
+      <div class="robot-eyes">
+        <div class="robot-eye left"></div>
+        <div class="robot-eye right"></div>
+      </div>
+      <div class="robot-mouth"></div>
+      <div class="robot-antenna"></div>
+    </div>
+    <div class="robot-torso">
+      <div class="robot-chest-light"></div>
+    </div>
+    <div class="robot-arms">
+      <div class="robot-arm left"></div>
+      <div class="robot-arm right"></div>
+    </div>
+  </div>
+  <div class="robot-bubble" id="robot-bubble">
+    <span id="robot-bubble-text">Hi! I'm your AI buddy 👋</span>
+  </div>
+  <div class="robot-label" id="robot-label">ARIA</div>
+</div>
+
+<!-- ARIA Chat panel -->
+<div class="aria-chat-panel hidden" id="aria-chat-panel">
+  <div class="chat-panel-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <div class="chat-robot-name" id="chat-robot-name">ARIA</div>
+        <div class="chat-status">● Online · Your AI Banking Assistant</div>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <button class="icon-btn" onclick="openRenameModal()" title="Rename assistant">✏️</button>
+      <button class="icon-btn" onclick="toggleChat()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask anything…" onkeydown="chatKeydown(event)"/>
+    <button class="btn-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- Rename modal -->
+<div class="modal-overlay hidden" id="rename-modal">
+  <div class="modal-card">
+    <h3>Name Your AI Companion</h3>
+    <p>Give your robot assistant a unique name!</p>
+    <input type="text" id="robot-name-input" placeholder="e.g. MAX, NOVA, SAGE…" maxlength="30"/>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeRenameModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveRobotName()">Save Name</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+      <circle cx="20" cy="20" r="18" stroke="url(#slg)" stroke-width="2"/>
+      <path d="M13 26 L20 12 L27 26" stroke="url(#slg)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M15 22 H25" stroke="url(#slg)" stroke-width="1.5" stroke-linecap="round"/>
+      <defs><linearGradient id="slg" x1="0" y1="0" x2="40" y2="40">
+        <stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D4FF"/>
+      </linearGradient></defs>
+    </svg>
+    <span>RiskCulture</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="/dashboard" class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </a>
+    <a href="/assessment" class="nav-item" data-page="assessment">
+      <span class="nav-icon">🧠</span><span>Knowledge Test</span>
+      <span class="nav-badge" id="badge-assessment"></span>
+    </a>
+    <a href="/documents" class="nav-item" data-page="documents">
+      <span class="nav-icon">📄</span><span>Regulations AI</span>
+    </a>
+    <a href="/tasks" class="nav-item" data-page="tasks">
+      <span class="nav-icon">✅</span><span>Task Manager</span>
+      <span class="nav-badge red" id="badge-tasks"></span>
+    </a>
+    <a href="/news" class="nav-item" data-page="news">
+      <span class="nav-icon">📰</span><span>Banking News</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="user-card" id="sidebar-user-card">
+      <div class="user-avatar" id="sidebar-avatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebar-name">Loading…</div>
+        <div class="user-role" id="sidebar-role"></div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+</aside>
+
+<!-- Main content -->
+<main class="main-content">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+      <span class="topbar-date" id="topbar-date"></span>
+    </div>
+    <div class="topbar-right">
+      <div class="greeting-badge" id="greeting-badge">Good morning!</div>
+    </div>
+  </div>
+
+  <!-- Dashboard stats row -->
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card" onclick="window.location='/assessment'">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value" id="stat-score">—</div>
+      <div class="stat-label">Knowledge Score</div>
+      <div class="stat-trend" id="stat-score-trend"></div>
+    </div>
+    <div class="stat-card" onclick="window.location='/tasks'">
+      <div class="stat-icon red">🔴</div>
+      <div class="stat-value" id="stat-red">—</div>
+      <div class="stat-label">Critical Tasks</div>
+    </div>
+    <div class="stat-card" onclick="window.location='/tasks'">
+      <div class="stat-icon yellow">🟡</div>
+      <div class="stat-value" id="stat-yellow">—</div>
+      <div class="stat-label">Medium Tasks</div>
+    </div>
+    <div class="stat-card" onclick="window.location='/documents'">
+      <div class="stat-icon">📁</div>
+      <div class="stat-value" id="stat-docs">—</div>
+      <div class="stat-label">Indexed Documents</div>
+    </div>
+  </div>
+
+  <!-- Two-column layout: knowledge profile + upcoming tasks -->
+  <div class="dashboard-grid">
+
+    <!-- Knowledge profile card -->
+    <div class="card knowledge-card">
+      <div class="card-header">
+        <h3>🧠 Knowledge Profile</h3>
+        <a href="/assessment" class="card-link">Take New Test →</a>
+      </div>
+      <div id="knowledge-content">
+        <div class="empty-state">
+          <div class="empty-icon">📊</div>
+          <p>No assessment taken yet.<br/>Take the 2-minute knowledge test to see your profile!</p>
+          <a href="/assessment" class="btn-primary">Start Assessment</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Priority tasks -->
+    <div class="card tasks-card">
+      <div class="card-header">
+        <h3>⚡ Priority Tasks</h3>
+        <a href="/tasks" class="card-link">View All →</a>
+      </div>
+      <div id="priority-tasks-content">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- News preview -->
+  <div class="card news-preview-card">
+    <div class="card-header">
+      <h3>📰 Today's Banking Headlines</h3>
+      <a href="/news" class="card-link">All News →</a>
+    </div>
+    <div id="news-preview-content">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- AI Analysis -->
+  <div class="card ai-analysis-card" id="ai-analysis-card" style="display:none">
+    <div class="card-header">
+      <h3>🤖 AI Learning Recommendations</h3>
+    </div>
+    <div id="ai-analysis-content" class="ai-analysis-text"></div>
+  </div>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

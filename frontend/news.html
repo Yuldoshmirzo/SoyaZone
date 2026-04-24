@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Banking News — RiskCulture AI</title>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="app-body">
+<div class="aria-robot" id="aria-robot" title="Click to chat!">
+  <div class="robot-body">
+    <div class="robot-head"><div class="robot-eyes"><div class="robot-eye left"></div><div class="robot-eye right"></div></div><div class="robot-mouth"></div><div class="robot-antenna"></div></div>
+    <div class="robot-torso"><div class="robot-chest-light"></div></div>
+    <div class="robot-arms"><div class="robot-arm left"></div><div class="robot-arm right"></div></div>
+  </div>
+  <div class="robot-bubble" id="robot-bubble"><span id="robot-bubble-text">Stay informed with today's headlines! 📰</span></div>
+  <div class="robot-label" id="robot-label">ARIA</div>
+</div>
+<div class="aria-chat-panel hidden" id="aria-chat-panel">
+  <div class="chat-panel-header"><div class="chat-header-info"><div class="chat-avatar">🤖</div><div><div class="chat-robot-name" id="chat-robot-name">ARIA</div><div class="chat-status">● Online</div></div></div><div class="chat-header-actions"><button class="icon-btn" onclick="openRenameModal()">✏️</button><button class="icon-btn" onclick="toggleChat()">✕</button></div></div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-row"><input type="text" id="chat-input" placeholder="Ask anything…" onkeydown="chatKeydown(event)"/><button class="btn-send" onclick="sendChat()">➤</button></div>
+</div>
+<div class="modal-overlay hidden" id="rename-modal">
+  <div class="modal-card"><h3>Name Your AI Companion</h3><input type="text" id="robot-name-input" maxlength="30"/><div class="modal-actions"><button class="btn-secondary" onclick="closeRenameModal()">Cancel</button><button class="btn-primary" onclick="saveRobotName()">Save</button></div></div>
+</div>
+
+<aside class="sidebar">
+  <div class="sidebar-logo"><svg viewBox="0 0 40 40" width="32" height="32" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#slg)" stroke-width="2"/><path d="M13 26 L20 12 L27 26" stroke="url(#slg)" stroke-width="2" stroke-linecap="round"/><path d="M15 22 H25" stroke="url(#slg)" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="slg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient></defs></svg><span>RiskCulture</span></div>
+  <nav class="sidebar-nav">
+    <a href="/dashboard" class="nav-item"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
+    <a href="/assessment" class="nav-item"><span class="nav-icon">🧠</span><span>Knowledge Test</span></a>
+    <a href="/documents" class="nav-item"><span class="nav-icon">📄</span><span>Regulations AI</span></a>
+    <a href="/tasks" class="nav-item"><span class="nav-icon">✅</span><span>Task Manager</span></a>
+    <a href="/news" class="nav-item active"><span class="nav-icon">📰</span><span>Banking News</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="user-card"><div class="user-avatar" id="sidebar-avatar">?</div><div class="user-info"><div class="user-name" id="sidebar-name">Loading…</div><div class="user-role" id="sidebar-role"></div></div></div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="topbar">
+    <div class="topbar-left"><h2>📰 Banking News</h2><span class="topbar-date" id="topbar-date"></span></div>
+    <div class="topbar-right">
+      <button class="btn-secondary" onclick="refreshNews()" id="refresh-btn">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <!-- Category filter -->
+  <div class="news-filters" id="news-filters">
+    <button class="filter-btn active" onclick="filterNews('all', this)">All</button>
+  </div>
+
+  <!-- News grid -->
+  <div class="news-grid" id="news-grid">
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+  </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/news.js"></script>
+</body>
+</html>
